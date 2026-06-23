@@ -1,0 +1,121 @@
+/* Custom Style Sheet - Filipa Gonçalves | PEBE Sports Vision */
+
+:root {
+    --color-brand-deep: #14302F;
+    --color-brand-teal: #245250;
+    --color-brand-gold: #B48E2A;
+    --color-brand-gold-light: #D4AF37;
+    --color-brand-light: #F4F7F6;
+}
+
+/* Base Styles */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #ffffff;
+    color: #1E293B;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Selection Highlight */
+::selection {
+    background-color: var(--color-brand-gold);
+    color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-brand-light);
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-teal);
+}
+
+/* Header transition logic */
+header.scrolled {
+    background-color: rgba(20, 48, 47, 0.95); /* brand deep with opacity */
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    height: 4.5rem;
+}
+
+/* Glassmorphism details */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(36, 82, 80, 0.15);
+}
+
+/* Custom Gradients and Animations */
+.bg-gradient-animate {
+    background: linear-gradient(-45deg, #F4F7F6, #ffffff, #E9EFEF, #ffffff);
+    background-size: 400% 400%;
+    animation: gradientBg 12s ease infinite;
+}
+
+@keyframes gradientBg {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Smooth active menu link underlines */
+nav a {
+    position: relative;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: linear-gradient(90deg, var(--color-brand-gold), var(--color-brand-gold-light));
+    transition: width 0.3s ease;
+}
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Mobile Link slide-in delay utility */
+.mobile-link {
+    transition: all 0.3s ease;
+}
+
+/* Dynamic glow effect on hover for cards */
+.hover-glow {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-glow:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(180, 142, 42, 0.15), 0 10px 10px -5px rgba(36, 82, 80, 0.1);
+    border-color: var(--color-brand-gold);
+}
+
+/* AOS customization overrides */
+[data-aos] {
+    pointer-events: none;
+}
+.aos-animate {
+    pointer-events: auto;
+}
